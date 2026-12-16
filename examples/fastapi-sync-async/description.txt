@@ -1,0 +1,16 @@
+FastAPI 路由到底該用 def 還是 async def？梵谷貓用櫃檯等出餐的例子，帶你看懂事件迴圈、執行緒池，以及一個會讓其他請求跟著卡住的反例。
+
+三個情境：
+1. 函式庫支援非同步 I/O：async def ＋ await。
+2. 只能使用阻塞式 SDK：同步路由 def 會由 FastAPI 交給執行緒池。
+3. async def 裡直接做阻塞式 I/O：同一事件迴圈上的其他請求也可能被拖慢。
+
+後半整理一則 FastAPI 社群討論，並補充執行緒池容量與 CPU 密集工作。影片中的 sleep 是機制示意，不是效能基準。
+
+來源
+• FastAPI：Concurrency and async / await — https://fastapi.tiangolo.com/async/
+• FastAPI GitHub 討論 #8842（三個對照案例）— https://github.com/fastapi/fastapi/discussions/8842
+• Starlette：Thread Pool — https://starlette.dev/threadpool/
+• Python asyncio：Executing code in thread or process pools — https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.run_in_executor
+
+#FastAPI #Python #asyncio #梵谷貓

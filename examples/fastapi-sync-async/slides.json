@@ -1,0 +1,12 @@
+{"brand":"梵谷貓導讀","episode":"ep.30","source":"FastAPI 官方文件｜Starlette｜GitHub #8842｜Python 文件","sections":["官方導讀：三種情境","社群討論與梵谷貓評論"],"slides":[
+{"type":"title","section":0,"title":"FastAPI：def 還是 async def？","subtitle":"三個情境搞懂誰在等、誰被卡住","note":"梵谷貓導讀｜FastAPI 官方文件"},
+{"type":"bullets","section":0,"heading":"先搞懂事件迴圈","items":["櫃檯貓 = 事件迴圈","等出餐時，先接下一張單","併發是交錯處理，不等於平行運算"],"punch":"來源：FastAPI 官方文件〈Concurrency and Burgers〉"},
+{"type":"quote","section":0,"heading":"情境 1｜函式庫支援 await","lines":[["async def lookup():","路由本身是非同步函式"],["    return await async_db.fetch(query)","示意：等待資料時，讓出事件迴圈"]],"punch":"來源：FastAPI 官方文件〈In a hurry?〉"},
+{"type":"bullets","section":0,"heading":"等待重疊，不是單筆加速","items":["await asyncio.sleep(1)","請求 A、B 一前一後開始，等待可重疊","理想情況：各等約一秒，而非依序等兩秒"],"punch":"睡眠是 I/O 等待的示意，不是跑分"},
+{"type":"quote","section":0,"heading":"情境 2｜只有阻塞式 SDK","lines":[["def lookup():","FastAPI 把同步路由交給執行緒池"],["    return sync_db.fetch(query)","示意：執行緒在等，事件迴圈可以繼續"]],"punch":"來源：FastAPI〈Path operation functions〉"},
+{"type":"quote","section":0,"heading":"情境 3｜錯把阻塞放進 async","lines":[["async def slow():","光寫 async 不會自動切換執行緒"],["    time.sleep(1)  # 刻意的反例","同一事件迴圈上的快速請求也可能被卡住"]],"punch":"案例：FastAPI GitHub 討論 #8842"},
+{"type":"bullets","section":0,"heading":"直接呼叫工具函式，不會自動卸載","items":["async def 內直接呼叫 def：照普通方式執行","只有部分同步 I/O？可明確交給執行緒","例如 await run_in_threadpool(sync_fn)"],"punch":"來源：FastAPI〈Other utility functions〉、Starlette"},
+{"type":"table","section":1,"heading":"社群案例｜同樣等，差在哪？","rows":[["路由","等待方式","誰被占住？"],["async def","time.sleep()","事件迴圈"],["def","time.sleep()","池中的執行緒"],["async def","await asyncio.sleep()","協程暫停，迴圈可做別事"]],"widths":[300,465,555],"punch":"來源：FastAPI GitHub Discussions #8842"},
+{"type":"bullets","section":1,"heading":"梵谷貓評論｜容量和算力要分開","items":["Starlette：預設共享限制 40 個權杖","同步相依項目也可能用到這些權杖","重型 CPU 計算：評估行程池或獨立工作程序"],"punch":"來源：Starlette Thread Pool、Python asyncio 文件"},
+{"type":"table","section":1,"heading":"帶走這三個判斷","rows":[["遇到什麼？","怎麼做？"],["非同步 I/O","async def ＋ await"],["同步阻塞 I/O","先用普通 def"],["async 混用阻塞 I/O","別直接呼叫；必要時明確卸載"]],"widths":[565,730],"punch":"用單一 worker 的慢請求＋健康檢查驗證"}
+]}
