@@ -27,7 +27,7 @@ cp SKILL.md "$skill_root/van-gogh-cat/SKILL.md"
 
 ## 本機製片與上傳
 
-在 repo 根目錄建立 Python 3.11 虛擬環境，並安裝 FFmpeg（含 `ffprobe`）與繁體中文字型，例如 Noto Sans TC。
+在 repo 根目錄建立 Python 3.11 虛擬環境，並安裝 FFmpeg（需支援 libass、libx264 與 AAC，且包含 `ffprobe`）。渲染器需要 Noto Sans TC 的 Regular、Bold、Black 三個字重（靜態 `.otf` 或 `.ttf`）；如果不在預設字型目錄，可對測試與渲染指令加上 `--font-dir`。
 
 ```sh
 python3.11 -m venv .venv
