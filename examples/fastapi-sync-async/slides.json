@@ -1,5 +1,5 @@
 {"brand":"梵谷貓導讀","episode":"ep.30","source":"FastAPI 官方文件｜Starlette｜GitHub #8842｜Python 文件","sections":["官方導讀：三種情境","社群討論與梵谷貓評論"],"slides":[
-{"type":"title","section":0,"title":"FastAPI：def 還是 async def？","subtitle":"三個情境搞懂誰在等、誰被卡住","note":"梵谷貓導讀｜FastAPI 官方文件"},
+{"type":"title","section":0,"title":"FastAPI：def / async def","subtitle":"三個情境搞懂誰在等、誰被卡住","note":"梵谷貓導讀｜FastAPI 官方文件"},
 {"type":"bullets","section":0,"heading":"先搞懂事件迴圈","items":["櫃檯貓 = 事件迴圈","等出餐時，先接下一張單","併發是交錯處理，不等於平行運算"],"punch":"來源：FastAPI 官方文件〈Concurrency and Burgers〉"},
 {"type":"quote","section":0,"heading":"情境 1｜函式庫支援 await","lines":[["async def lookup():","路由本身是非同步函式"],["    return await async_db.fetch(query)","示意：等待資料時，讓出事件迴圈"]],"punch":"來源：FastAPI 官方文件〈In a hurry?〉"},
 {"type":"bullets","section":0,"heading":"等待重疊，不是單筆加速","items":["await asyncio.sleep(1)","請求 A、B 一前一後開始，等待可重疊","理想情況：各等約一秒，而非依序等兩秒"],"punch":"睡眠是 I/O 等待的示意，不是跑分"},
