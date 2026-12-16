@@ -63,7 +63,9 @@ python scripts/youtube_status.py VIDEO_ID --privacy unlisted --wait 300
 
 > 用梵谷貓解釋 FastAPI 的 `def` 和 `async def` 何時該用。先讀官方文件，然後對比同步函式呼叫阻塞 I/O、非同步函式 `await` 非同步 I/O、以及 `async def` 中直接呼叫阻塞函式。不要把 `async` 說成自動加速。請整理來源、寫繁體中文講稿、規劃投影片與 YouTube 說明欄，再渲染成 MP4；先不要上傳。
 
-示範影片：[FastAPI 的 `def` 與 `async def`｜梵谷貓導讀](https://youtu.be/2ApVANMiXYA)（3 分 31 秒，YouTube 不公開連結）。
+[![影片縮圖：FastAPI 的 def 與 async def｜梵谷貓導讀](https://i.ytimg.com/vi/2ApVANMiXYA/hqdefault.jpg)](https://youtu.be/2ApVANMiXYA)
+
+點縮圖或[到 YouTube 觀看示範影片](https://youtu.be/2ApVANMiXYA)（3 分 31 秒，不公開連結）。
 
 想直接重製範例，不必重新生成講稿：
 
